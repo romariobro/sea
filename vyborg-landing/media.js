@@ -1,6 +1,6 @@
 (() => {
   const $ = s => document.querySelector(s);
-  const area = $('#videos'), screen = $('.cinema');
+  const screen = $('.cinema');
   const videos = [...screen.querySelectorAll('video')];
   const tabs = [...screen.querySelectorAll('[data-scene]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -40,38 +40,20 @@
     video.onplay=video.onpause=updatePlay;
     video.addEventListener('webkitendfullscreen',()=>{paused=video.paused;updatePlay()});
   });
-  let frame=0;
-  function scroll(){
-    frame=0;
-    if(document.fullscreenElement || videos[current]?.webkitDisplayingFullscreen)return;
-    const box=area.getBoundingClientRect(),height=screen.offsetHeight;
-    const active=box.top<height*.8 && box.bottom>height*.2;
-    const changed=active!==visible;
-    visible=active;
-    if(!reduced.matches && box.height>height){
-      const position=Math.max(0,Math.min(1,-box.top/(box.height-height)));
-      show(Math.round(position*3));
-      if(active)screen.style.setProperty('--shift',Math.min(6,Math.max(-6,(position-.5)*9-box.top/height*1.5))+'%');
-    }
-    if(changed)sync();
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(scroll)}
   show(0);
-  scroll();
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!document.fullscreenElement && !videos[current].webkitDisplayingFullscreen) sync();
+  }, {threshold: 0.12});
+  observer.observe(screen);
   document.addEventListener('visibilitychange',sync);
   document.addEventListener('fullscreenchange',()=>{
     const video=videos[current];
     video.controls=!!document.fullscreenElement;
-    if(!video.controls){paused=video.paused;scroll()}
+    if(!video.controls){paused=video.paused;sync()}
   });
   function choose(index){
     const target=(index+videos.length)%videos.length;
-    if(!reduced.matches){
-      const box=area.getBoundingClientRect();
-      window.scrollTo({top:scrollY+box.top+(box.height-screen.offsetHeight)*target/3,behavior:'instant'});
-    }
     paused=false;
     show(target);
     sync();
