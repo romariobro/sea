@@ -1,0 +1,100 @@
+.vy-page,.vy-page #islands{background:#061018}
+.vy-page :is(.vy-overview,#map,#island-gallery,#aboard,#formats,#directions){
+  background:radial-gradient(circle at 50% 0,rgba(214,168,90,.09),transparent 35%),#061018
+}
+.vy-page .sea-divider{background:radial-gradient(ellipse at 50% 90%,#17364090,transparent 70%),#061018}
+.vy-page #contact{
+  background:linear-gradient(90deg,rgba(3,9,14,.9),rgba(3,9,14,.62)),url('../Vesta_yaht_spb_neva_12.webp') center/cover no-repeat;
+  border-block:1px solid #d6a85a38
+}
+.vy-page .vy-price-grid article{background:linear-gradient(180deg,#ffffff14,#ffffff09)}
+#aboard .boat-info{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;padding:0;overflow:hidden}
+.explorer-cover{width:100%;background:none;border:0;cursor:zoom-in;padding:0}
+.explorer-cover img{display:block;width:100%;height:auto}
+.explorer-specs{padding:clamp(22px,3vw,44px)}
+.explorer-specs .boat-info-title h3{font:600 clamp(36px,4vw,54px)/1.05 var(--font-cormorant);margin:12px 0 16px}
+.explorer-specs .vy-section-lead{font-size:16px;line-height:1.65;margin:0}
+#aboard .explorer-specs .vy-boat-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px;margin:24px 0;padding:24px 0;border-block:1px solid #ffffff25}
+#aboard .explorer-specs .vy-boat-facts>span{background:none;padding:0;line-height:1.4}
+#aboard .explorer-specs .vy-boat-facts strong{display:inline-block;vertical-align:middle;font-size:24px;line-height:1.25;margin:0 0 6px;color:#f7efe4}
+.explorer-specs svg{display:inline-block;width:26px;height:26px;vertical-align:middle;color:#e7c486;margin:0 10px 6px 0}
+.explorer-specs strong:after{content:""}
+.explorer-specs .vy-boat-facts>span{display:grid;grid-template-columns:max-content 1fr;align-items:center}
+.explorer-specs .vy-boat-facts>span .spec-label{grid-column:1/-1}
+@media(max-width:950px){
+ #aboard .boat-info{grid-template-columns:40% minmax(0,1fr)}
+ #aboard .explorer-specs .vy-boat-facts{grid-template-columns:1fr 1fr;gap:18px 10px}
+}
+@media(max-width:740px){
+ #aboard .boat-info{grid-template-columns:1fr}
+ .explorer-cover img{max-height:58svh;object-fit:contain;background:#061018}
+ .explorer-specs{padding:20px 16px}
+ .explorer-specs svg{width:22px;height:22px;margin-right:7px}
+ #aboard .explorer-specs .vy-boat-facts strong{font-size:21px}
+}
+#videos{padding:0;height:285vh;height:285svh;scroll-margin:0;position:relative}
+.cinema{height:100vh;height:100svh;position:sticky;top:0;isolation:isolate;overflow:hidden;background:#061018}
+.cinema-bg,.cinema video,.cinema:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cinema-bg{background:center/cover;filter:blur(27px) brightness(.58);transform:scale(1.17)}
+.cinema video{object-fit:cover;opacity:0;transition:opacity .42s;transform:translateY(var(--shift,0)) scale(1.14)}
+.cinema video.active{opacity:1}
+.cinema.portrait video.active{width:60%;left:38%;object-fit:contain;transform:none}
+.cinema:after{content:"";background:linear-gradient(0deg,#03090ef2,transparent 58%),linear-gradient(90deg,#03090e91,transparent 65%)}
+.film-info{position:absolute;bottom:clamp(30px,8vh,100px);width:100%;z-index:1}
+.film-info .vy-kicker{color:#f1cf86;font-size:12px}
+.film-info h2{max-width:12ch;text-shadow:0 2px 18px #0005}
+.film-controls,.chapters,.film-actions{display:flex;align-items:center;gap:12px}
+.film-controls{gap:28px;flex-wrap:wrap}
+.cinema button,.photo-deck button{cursor:pointer;padding:0;border:0;color:white;font:inherit;background:transparent}
+.chapters button{font-size:15px;letter-spacing:.07em;width:54px;text-align:left;height:44px;border-bottom:2px solid #ffffff65}
+.chapters button[aria-pressed=true]{border-color:#f1cf86;color:#f1cf86}
+.film-actions button,.photo-stage button:not(.photo-open){display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff69;border-radius:50%;background:#06101885;backdrop-filter:blur(8px)}
+.film-actions button:hover,.photo-stage button:not(.photo-open):hover{background:#12313d}
+.film-actions svg{width:21px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
+.skip-film{display:inline-block;color:#e8e6df;font-size:14px;margin-top:24px}
+.cinema.portrait video.active:fullscreen,.cinema video:fullscreen{object-fit:contain;background:black;width:100%;left:0;transform:none;pointer-events:auto}
+#directions .landing-directions>a>span:first-child{display:none}
+#directions .landing-directions>a{grid-template-columns:minmax(0,1fr) 25px}
+.photo-deck{margin-top:48px;min-width:0}
+.photo-stage{position:relative;background:#030c12;overflow:hidden;border-radius:12px;isolation:isolate}
+.photo-stage:before{content:"";position:absolute;inset:-32px;background:var(--still) center/cover;filter:blur(30px) brightness(.42);z-index:-1}
+.photo-stage .photo-open{display:block;width:100%;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.photo-open img{display:block;width:100%;height:clamp(380px,68vh,730px);object-fit:contain;user-select:none}
+.photo-stage button:not(.photo-open){position:absolute;top:50%;transform:translateY(-50%);font-size:24px}
+.deck-prev{left:16px}.deck-next{right:16px}
+.photo-labels{display:flex;justify-content:space-between;gap:12px;margin:16px 0;font-size:15px}
+.photo-labels output{color:#dfb879;white-space:nowrap}
+.photo-strip{display:flex;overflow-x:auto;gap:10px;scrollbar-color:#dfb87980 #ffffff0a;scrollbar-width:thin;scroll-padding:2px;padding:3px 2px 12px}
+.photo-strip button{flex:0 0 106px;opacity:.58;border-radius:6px;overflow:hidden}
+.photo-strip button[aria-current=true]{outline:2px solid #dfb879;opacity:1}
+.photo-strip button:hover{opacity:1}
+.photo-strip img{display:block;width:100%;height:74px;object-fit:cover}
+#viewer-image{touch-action:pan-y pinch-zoom}
+body:has(#image-viewer[open]){overflow:hidden}
+@media(max-width:900px){
+ .film-controls{gap:14px}
+ .chapters button{width:42px}
+ .cinema.portrait video.active{width:100%;left:0}
+ .film-info h2{font-size:42px}
+}
+@media(max-width:620px){
+ .cinema.portrait video.active{object-fit:cover}
+ .cinema:after{background:linear-gradient(0deg,#03090ef5,transparent 58%)}
+ .film-info{bottom:calc(28px + env(safe-area-inset-bottom))}
+ .film-info h2{font-size:38px;margin:0 0 12px}
+ .film-info .vy-kicker{font-size:10px;margin-bottom:10px}
+ .film-controls{justify-content:space-between;gap:6px}
+ .chapters,.film-actions{gap:5px}
+ .chapters button{width:36px;font-size:14px}
+ .film-actions button,.photo-stage button:not(.photo-open){width:42px;height:42px}
+ .deck-prev{left:6px}.deck-next{right:6px}
+ .photo-open img{height:clamp(280px,108vw,56svh)}
+ .photo-strip button{flex-basis:78px}.photo-strip img{height:60px}
+}
+@media(max-height:490px){
+ .film-info{bottom:16px}.film-info h2{font-size:28px;margin-bottom:5px}
+ .film-info .vy-kicker{margin-bottom:3px}.skip-film{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #videos{height:auto}.cinema{position:relative}.cinema video{transition:none;transform:none}
+}
