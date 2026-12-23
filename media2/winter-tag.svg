@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 316" role="img" aria-labelledby="discount">
+<title id="discount">Зимняя скидка на раннее бронирование −20%</title>
+<defs>
+<polygon id="burst" points="155.0,9.0 176.7,31.9 204.9,17.8 217.5,46.7 248.8,43.2 250.8,74.7 281.4,82.0 272.5,112.2 298.8,129.6 280.0,155.0 298.8,180.4 272.5,197.8 281.4,228.0 250.8,235.3 248.8,266.8 217.5,263.3 204.9,292.2 176.7,278.1 155.0,301.0 133.3,278.1 105.1,292.2 92.5,263.3 61.2,266.8 59.2,235.3 28.6,228.0 37.5,197.8 11.2,180.4 30.0,155.0 11.2,129.6 37.5,112.2 28.6,82.0 59.2,74.7 61.2,43.2 92.5,46.7 105.1,17.8 133.3,31.9 " stroke-linejoin="round"/>
+<linearGradient id="sun" x2=".25" y2="1"><stop stop-color="#fff044"/><stop offset="1" stop-color="#ffca05"/></linearGradient>
+</defs>
+<use href="#burst" transform="translate(2 6)" fill="#10100d" stroke="#10100d" stroke-width="6"/>
+<use href="#burst" fill="url(#sun)" stroke="#10100d" stroke-width="4"/>
+<g text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#10100d">
+<path d="M155 43v24m-10-18 20 12m-20 0 20-12m-14-3 4 4 4-4m-8 18 4-4 4 4M119 55h17m38 0h17" stroke="#10100d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="60" y="75" width="190" height="30" rx="4"/>
+<text x="155" y="96" fill="#ffdf18" font-size="17" letter-spacing=".7">ЗИМНЯЯ СКИДКА</text>
+<text x="152" y="181" font-size="89" letter-spacing="-6" stroke="#10100d" stroke-width="2" textLength="210" lengthAdjust="spacingAndGlyphs">−20%</text>
+<text x="155" y="208" font-size="18" letter-spacing=".8">НА РАННЕЕ</text>
+<text x="155" y="230" font-size="18" letter-spacing=".35">БРОНИРОВАНИЕ</text>
+<path d="M141 244h28" stroke="#10100d" stroke-width="3" stroke-linecap="round"/>
+</g></svg>
