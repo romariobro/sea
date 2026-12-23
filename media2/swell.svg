@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 450" fill="none" preserveAspectRatio="none">
+ <defs><path id="swell" d="M-40 320 C270 105 470 460 832 230 S1270 155 1480 55"/></defs>
+ <g stroke="#88bfbf" stroke-opacity=".145">
+  <use href="#swell"/><use href="#swell" y="12"/><use href="#swell" y="25"/>
+  <use href="#swell" y="39"/><use href="#swell" y="55"/><use href="#swell" y="74"/>
+  <use href="#swell" y="96"/><use href="#swell" y="121"/>
+ </g>
+ <use href="#swell" y="-20" stroke="#dfbc77" stroke-opacity=".23" stroke-dasharray="4 8"/>
+</svg>

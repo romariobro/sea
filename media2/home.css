@@ -1,0 +1,126 @@
+html {scroll-behavior:smooth}
+.hero#top {
+  min-height:92svh;
+  background:linear-gradient(180deg,#0610189c,transparent 30%),linear-gradient(90deg,#020e19dc,transparent 78%),url(sail14.webp) center 58%/cover;
+}
+#top .hero-content {padding:clamp(96px,19svh,240px) 0 125px;max-width:590px}
+#top .h1 {font-size:clamp(64px,9vw,138px);letter-spacing:-.045em}
+#top .lead {max-width:510px;color:#fff;line-height:1.55;text-shadow:0 1px 6px #001424}
+#top .actions {margin-top:32px}
+.kicker {font-size:12px;text-transform:uppercase;letter-spacing:.17em;color:var(--landing-gold2);font-weight:700;margin-bottom:15px}
+#estimate {padding-top:44px}
+.estimate-box {display:grid;grid-template-columns:1.6fr 1fr;overflow:hidden;border-radius:24px;border:1px solid #ffffff25;background:#101f2b;margin-top:32px}
+.estimate-total {padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.duration {font-weight:700}
+.stepper {background:#061520;border:1px solid #ffffff35;border-radius:12px}
+#capacity,.terms,#equation {font-size:14px;color:#b9c8d1}
+.duration,.stepper,.film-actions {display:flex;align-items:center;gap:10px}
+.duration {justify-content:space-between;margin:22px 0 6px;flex-wrap:wrap}
+.stepper button {width:44px;height:44px;font-size:24px;color:var(--landing-gold2)}
+.stepper button:disabled {opacity:.32}
+#hours {min-width:54px;text-align:center}
+.estimate-total {background:#192d3a;text-align:center}
+#sum {font:600 clamp(28px,3.1vw,46px)/1.2 var(--font-cormorant),serif;margin:6px 0 20px;color:var(--landing-gold2)}
+#order {padding:14px 8px}
+.call2 {padding-top:16px;text-decoration:underline;text-underline-offset:5px}
+.terms {margin-top:14px}
+.floating {display:none}
+.panorama {height:94svh;overflow:hidden;isolation:isolate;position:relative;display:flex;align-items:end;background:#030a0f}
+.panorama video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:translateY(var(--offset,0))}
+
+.panorama .section-title {font-size:clamp(40px,6vw,88px)}
+.panorama.watching .container,.panorama.watching:before,.film-actions [hidden] {display:none}
+.panorama.watching video {object-fit:contain;transform:none;z-index:1}
+.film-actions {flex-wrap:wrap}
+.logbook {display:grid;grid-template-columns:1fr 1fr 1.17fr;gap:24px 18px;margin-top:32px}
+.logbook figure {min-width:0;display:flex;flex-direction:column}
+.logbook video,.logbook img {width:100%;border-radius:16px;background:#02090e}
+.logbook img {height:0;flex:1;object-fit:cover;min-height:190px}
+.logbook figcaption {padding-top:9px;color:#d9cbb8;font-size:15px}
+.coast {grid-column:span 2}
+.coast video {aspect-ratio:16/9}
+.portrait {grid-row:1/3;grid-column:3}
+.portrait video {aspect-ratio:464/848}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){
+  .panorama:not(.watching) video {height:120%;top:-10%}
+}
+
+@media(max-width:760px){
+  #top.hero {background:linear-gradient(#0311209e,transparent 22%,#03112015 36%,#031120eb 80%),url(sail7.webp) center 47%/cover;display:flex;min-height:94svh}
+  #top>.container {display:flex;flex-direction:column;justify-content:space-between;margin:0 auto}
+  #top .hero-content {padding:36svh 0 46px}
+  #top .lead {font-size:16px}
+  #top .actions {margin-top:20px;gap:10px}
+  #top .actions .btn {padding:13px 12px;font-size:14px}
+  .kicker {font-size:10px;letter-spacing:.12em}
+  .estimate-box {display:block;margin-top:18px}
+  .estimate-total,.choices {padding:18px}
+  .duration {margin-top:14px}
+  .stepper {gap:0}
+  .duration,.terms {font-size:14px}
+  .panorama {height:67svh;padding-bottom:34px}
+  .panorama.watching {height:auto;aspect-ratio:16/9;padding:0}
+  .film-actions button {font-size:14px;padding:12px}
+  .logbook {grid-template-columns:1fr 1fr;gap:16px 10px}
+  .portrait {grid-column:1;grid-row:2/4}
+  .logbook img {min-height:0}
+  .logbook figcaption {font-size:12px;line-height:1.35}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+.phone2 {display:none}
+#benefits .mini-card {min-width:0;overflow-wrap:anywhere}
+.logbook img {height:0;min-height:0}
+@media(max-width:760px) {
+  #top .contacts {display:none}
+  #top .phone2 {display:block;border:1px solid #ffffff90;border-radius:30px;padding:9px 14px;font-size:14px}
+  #top .nav {gap:6px}
+  #top .hero-content {padding-top:39svh}
+  #top .h1 {margin-bottom:12px}
+  #estimate {padding:32px 0}
+  #estimate .kicker {display:none}
+  #estimate .section-title {font-size:28px}
+  #benefits .cards {grid-template-columns:1fr}
+  #benefits .mini-card {display:grid;grid-template-columns:42px 1fr;column-gap:10px;padding:15px}
+  #benefits .bigico {grid-row:span 2;align-self:center;margin:0}
+  #benefits h3 {margin:0;font-size:17px}
+}
+.logbook figure {min-height:0}
+.logbook video {min-height:0;object-fit:contain}
+.logbook figure:has(img) {position:relative}
+.logbook figure:has(img) img {position:absolute;inset:0;width:100%;height:calc(100% - 34px)}
+.logbook figure:has(img) figcaption {margin-top:auto}
+@media(max-width:760px) {
+  #benefits .cards,.scenarios,.steps,.reviews,.seo-grid,.reviews-faq {display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}
+  #benefits .mini-card {text-align:left}
+  .scenario,.step,.review,.seo-card {min-width:0;overflow-wrap:anywhere}
+  .logbook figure:has(img) img {height:calc(100% - 42px)}
+}
+@media(min-width:761px){
+  .logbook {grid-template-rows:max-content 1fr}
+}
+.logbook figure img {object-position:50% 75%}
+.picker {min-width:0;display:flex;flex-direction:column}
+.boat-stage {position:relative;flex:1;min-height:315px;background:#05111b}
+#boatPhoto {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;touch-action:pan-y pinch-zoom;cursor:grab}
+.boat-stage button {position:absolute;top:50%;transform:translateY(-50%);color:white;background:#03111bbf;border:1px solid #ffffff73;border-radius:50%;width:44px;height:44px;font:32px/1 Arial}
+#prevBoat {left:12px}
+#nextBoat {right:12px}
+#boatStrip {position:relative;display:flex;overflow-x:auto;gap:8px;padding:12px;scrollbar-width:thin}
+#boatStrip button {flex:1 0 80px;min-width:0;font-size:12px;padding:2px 0;color:#d4dfe6}
+#boatStrip img {height:58px;object-fit:cover;width:100%;border-radius:9px;margin-bottom:5px;border:2px solid transparent}
+#boatStrip [aria-pressed=true] img {border-color:var(--landing-gold2)}
+#boatStrip [aria-pressed=true] {color:var(--landing-gold2);font-weight:bold}
+#boatName {font:600 clamp(29px,3vw,40px)/1.1 var(--font-cormorant),serif;margin-bottom:6px}
+#estimate .duration {margin:24px 0;padding:16px 0;border-block:1px solid #ffffff25}
+@media(max-width:960px) {
+  .estimate-box {grid-template-columns:1.24fr 1fr}
+  .estimate-total {padding:18px}
+}
+@media(max-width:760px) {
+  .boat-stage {min-height:0;aspect-ratio:1.85}
+  #boatStrip {padding:8px;gap:6px}
+  #boatStrip img {height:48px}
+  #estimate .duration {margin:12px 0;padding:9px 0}
+  #estimate #sum {margin:2px 0 10px}
+  #estimate .call2 {padding-top:12px}
+}
