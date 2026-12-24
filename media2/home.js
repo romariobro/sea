@@ -17,7 +17,8 @@ const buttons = boats.map(({card,photo,name,label},i) => {
   const button = document.createElement('button');
   button.setAttribute('aria-label',name);
   const img = new Image();
-  img.src = cards[card].querySelectorAll('.trip-thumbs img')[photo].src;
+  img.dataset.full = cards[card].querySelectorAll('.trip-thumbs img')[photo].src;
+  img.src = 'media2/fast/boat-' + img.dataset.full.split('/').pop();
   img.alt = '';
   button.append(img, label);
   button.onclick = () => choose(i);
@@ -28,7 +29,7 @@ function choose(i) {
   selected = (i + boats.length) % boats.length;
   const current = buttons[selected];
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
-  photo.src = current.firstChild.src;
+  photo.src = current.firstChild.dataset.full;
   photo.alt = byId('boatName').textContent = boats[selected].name;
   strip.scrollLeft = current.offsetLeft - (strip.clientWidth-current.offsetWidth)/2;
   calculate();
@@ -147,3 +148,14 @@ function attachPlayer(video) {
   update();
 }
 document.querySelectorAll('.player video').forEach(attachPlayer);
+
+const offers = document.querySelectorAll('[data-later]');
+if ('IntersectionObserver' in window) {
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.removeAttribute('data-later');
+      nearby.unobserve(entry.target);
+    }
+  }, {rootMargin:'800px 0px'});
+  offers.forEach(section => nearby.observe(section));
+} else offers.forEach(section => section.removeAttribute('data-later'));

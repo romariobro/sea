@@ -27,6 +27,20 @@ function focusIsland(id){manualControl=true;const p=places.find(p=>p.id===id);if
 let places=[];
 try{
  if(new URLSearchParams(location.search).get('map')==='2d')throw Error('2D requested');
+ // Avoid loading WebGL, map tiles and the route until the map is near.
+ if('IntersectionObserver' in window)await new Promise(resolve=>{
+   const observer=new IntersectionObserver(entries=>{
+     if(entries.some(e=>e.isIntersecting)){observer.disconnect();resolve();}
+   },{rootMargin:'1400px 0px'});
+   observer.observe(document.querySelector('#islands'));
+ });
+ await new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src=new URL('./vendor/maplibre-gl.js',import.meta.url).href;
+   script.onload=resolve;
+   script.onerror=()=>reject(Error('Map library unavailable'));
+   document.head.append(script);
+ });
  if(!window.maplibregl)throw Error('Map library unavailable');
  const [style,data]=await Promise.all([loadJSON(new URL('./vendor/map-style.json',import.meta.url)),loadJSON(new URL('./places.json',import.meta.url))]);places=data;
  const assetRoot=new URL('./vendor/',import.meta.url).href;
