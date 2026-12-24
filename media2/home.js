@@ -3,8 +3,8 @@ const byId = id => document.getElementById(id);
 const cards = [...document.querySelectorAll('.trip-card')];
 const boats = [
   {name:'Парусная яхта Vesta', label:'Vesta', card:0, photo:0, rate:7500, guests:6},
-  {name:'Крытый катер', label:'Крытый', card:1, photo:3, rate:10000, guests:6},
-  {name:'Открытый катер', label:'Открытый', card:1, photo:1, rate:11000, guests:8},
+  {name:'Открытый или крытый катер', label:'До 6 гостей', card:1, photo:3, rate:10000, guests:6},
+  {name:'Открытый катер Condor', label:'Открытый', card:1, photo:1, rate:11000, guests:8},
   {name:'Sealine F43', label:'Sealine', card:2, photo:0, rate:25000, guests:10},
   {name:'Royalcrown', label:'Royalcrown', card:3, photo:0, rate:10000, guests:10},
   {name:'Dominator', label:'Dominator', card:4, photo:0, guests:12}
