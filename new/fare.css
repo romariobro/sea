@@ -55,3 +55,6 @@
 #prices .trip-body.compact h3 a{font:inherit;color:inherit;text-decoration:none}
 #prices .trip-body.compact h3 a::after{content:" ↗";color:#edc884;font:normal .62em Arial;vertical-align:middle}
 #prices .trip-body.compact h3 a:hover,#prices .trip-body.compact h3 a:focus-visible,#prices .trip-body.compact .trip-format a{color:#ffda95;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+#prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumbs{grid-template-rows:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){#prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumbs{grid-template-rows:auto;grid-template-columns:repeat(4,minmax(0,1fr))}}

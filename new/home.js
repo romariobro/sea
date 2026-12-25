@@ -1,14 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const cards = [...document.querySelectorAll('.trip-card')];
-const boats = [
-  {name:'Парусная яхта Vesta', label:'Vesta', card:0, photo:0, rate:7500, guests:6},
-  {name:'Открытый или крытый катер', label:'До 6 гостей', card:1, photo:3, rate:10000, guests:6},
-  {name:'Открытый катер Condor', label:'Открытый', card:1, photo:0, rate:11000, guests:8},
-  {name:'Sealine F43', label:'Sealine', card:2, photo:0, rate:25000, guests:10},
-  {name:'Royalcrown', label:'Royalcrown', card:3, photo:0, rate:10000, guests:10},
-  {name:'Dominator', label:'Dominator', card:4, photo:0, guests:12}
-];
+const boats = [{"name": "Парусная яхта Vesta", "label": "Vesta", "card": 0, "photo": 0, "rate": 7500, "guests": 8, "crew": "Капитан включён"}, {"name": "Катер Condor", "label": "Катер", "card": 1, "photo": 0, "rate": 8000, "guests": 6, "crew": "Капитан включён"}, {"name": "Прогулочный катер", "label": "Прогулочный катер", "card": 2, "photo": 0, "rate": 10000, "guests": 8, "crew": "Капитан включён"}, {"name": "Катер RoyalCrown", "label": "RoyalCrown", "card": 3, "photo": 0, "rate": 10000, "guests": 8, "crew": "Капитан включён"}, {"name": "Моторная яхта Monte Carlo", "label": "Моторная яхта", "card": 4, "photo": 0, "rate": 25000, "guests": 11, "crew": "Капитан и матрос-стюард включены"}, {"name": "Моторная яхта Dominator", "label": "Dominator", "card": 5, "photo": 0, "rate": null, "guests": 15, "crew": "В команде — капитан, матрос и стюард"}];
 let selected = 0;
 let hours = 2;
 const strip = byId('boatStrip');
@@ -18,7 +11,7 @@ const buttons = boats.map(({card,photo,name,label},i) => {
   button.setAttribute('aria-label',name);
   const img = new Image();
   img.dataset.full = cards[card].querySelectorAll('.trip-thumbs img')[photo].src;
-  img.src = card===1 && photo===0 ? img.dataset.full : 'media2/fast/boat-' + img.dataset.full.split('/').pop();
+  img.src = card===2 ? img.dataset.full : 'media2/fast/boat-' + img.dataset.full.split('/').pop();
   img.alt = '';
   button.append(img, label);
   button.onclick = () => choose(i);
@@ -52,7 +45,7 @@ const rubles = n => n.toLocaleString('ru-RU') + ' ₽';
 function calculate() {
   const {rate,guests,name} = boats[selected];
   const duration = hours.toLocaleString('ru-RU') + ' ч';
-  byId('capacity').textContent = 'До ' + guests + ' гостей · Капитан включён';
+  byId('capacity').textContent = 'До ' + guests + ' гостей · ' + boats[selected].crew;
   byId('hours').textContent = duration;
   byId('less').disabled = hours <= 2;
   byId('equation').textContent = rate ? rubles(rate) + '/ч × ' + duration : 'Стоимость за ' + duration;

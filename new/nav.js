@@ -29,3 +29,16 @@ document.addEventListener('click',e=>{if(!e.target.closest('#nz-head'))toggle(fa
  layout()
  if(catalog)for(const width of [620,960])matchMedia('(max-width:'+width+'px)').addEventListener('change',layout)
 })()
+
+;(()=>{
+ const button=document.querySelector('[data-hero-book]')
+ if(!button)return
+ const desktop=matchMedia('(hover: hover) and (pointer: fine)')
+ function update(){
+  button.href=desktop.matches?'https://web.max.ru/':'tel:+79213968419'
+  button.target=desktop.matches?'_blank':'_self'
+  button.rel='noopener'
+ }
+ update();desktop.addEventListener('change',update)
+ button.addEventListener('click',()=>{if(desktop.matches)document.querySelector('#nz-max').showModal()})
+})()

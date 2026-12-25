@@ -99,7 +99,7 @@
 #inside .unit .nz-call:hover,#inside .dock-actions a:hover,#inside .book-pair a:hover{background:#ffdc9c;color:#071e28}
 #inside .filters{display:flex;gap:18px;margin:0 0 30px;align-items:center;flex-wrap:wrap}
 #inside .filters fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:none;margin:0;min-width:0;padding:0;flex:1.45 1 465px}
-#inside .filters fieldset+fieldset{grid-template-columns:repeat(4,1fr);flex:1 1 290px}
+#inside .filters fieldset+fieldset{grid-template-columns:repeat(5,1fr);flex:1 1 350px}
 #inside .filters legend{color:#f8e3bb;font:16px Arial;padding:0 0 9px}
 #inside .filters button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-size:15px;padding:8px}
 #inside .filters svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
@@ -148,3 +148,5 @@
 }
 #inside .filters button img{width:30px;height:30px;flex:none}
 #inside .filters button:is(:hover,[aria-pressed=true]) img{filter:brightness(.18)}
+
+@media(max-width:500px){#inside .filters fieldset+fieldset button{flex-direction:column;gap:3px}}
