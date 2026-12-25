@@ -1,0 +1,57 @@
+#prices .trip-card .trip-body.compact{
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+ grid-template-areas:"title price book" "copy price book";
+ gap:8px 28px;align-items:center;padding:24px 28px;margin-bottom:14px;
+ background:linear-gradient(110deg,#203e4c,#142e3b)
+}
+#prices .trip-body.compact h3{font-size:clamp(26px,2.35vw,32px);margin:0;line-height:1.2}
+#prices .trip-body.compact .trip-format{font-size:15px;line-height:1.5;max-width:700px;padding-left:16px}
+#prices .trip-body.compact .nz-details{display:inline}
+#prices .trip-body.compact .nz-details a{display:inline;padding:0;margin-left:3px;font:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+#prices .trip-body.compact .nz-details a:after{content:" ↗"}
+#prices .trip-body.compact .trip-price{font-size:21px;font-weight:800;white-space:nowrap;color:#ffda95;border-left:1px solid #ead3a444;padding:10px 0 10px 24px}
+#prices .trip-body.compact .trip-price:has(small),#prices .trip-body.compact .trip-price small{display:block;font-size:16px;line-height:1.65}
+#prices .trip-body.compact .btn{justify-self:end;padding:14px 22px}
+@media(max-width:1030px){
+ #prices .trip-card .trip-body.compact{padding:18px;column-gap:14px}
+ #prices .trip-body.compact .trip-price{font-size:18px;padding-left:14px}
+ #prices .trip-body.compact .trip-price:has(small),#prices .trip-body.compact .trip-price small{font-size:14px}
+}
+@media(max-width:850px){
+ #prices .trip-card .trip-body.compact{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "copy copy" "price book";padding:16px;gap:10px;margin-bottom:10px}
+ #prices .trip-body.compact h3{font-size:24px}
+ #prices .trip-body.compact .trip-format{padding-left:0;font-size:14px}
+ #prices .trip-body.compact .trip-price{border:0;padding:0;font-size:17px}
+ #prices .trip-body.compact .btn{padding:12px 15px;font-size:14px}
+}
+@media(max-width:490px){
+ #prices .trip-card .trip-body.compact{padding:16px 12px}
+ #prices .trip-card .trip-body.compact:has(.trip-price small){grid-template-columns:1fr;grid-template-areas:"title" "copy" "price" "book"}
+ #prices .trip-body.compact:has(.trip-price small) .btn{justify-self:stretch}
+}
+@media(max-width:365px){
+ #prices .trip-card .trip-body.compact{grid-template-columns:1fr;grid-template-areas:"title" "copy" "price" "book"}
+ #prices .trip-body.compact .btn{justify-self:stretch}
+}
+#prices .trip-body.compact .trip-price:has(.fare-value){display:flex;gap:18px;align-items:center;padding-block:4px}
+#prices .compact .fare-value{display:grid;text-align:center;gap:4px}
+#prices .compact .fare-value b{font:800 clamp(29px,2.6vw,39px)/1.08 Arial,sans-serif;letter-spacing:-.035em}
+#prices .compact .fare-value span{font:400 15px/1.2 Arial,sans-serif;color:#e6d3b0}
+#prices .compact .trip-price:has(.fare-value + .fare-value) b{font-size:26px}
+#prices .compact .trip-price:has(.fare-value + .fare-value) .fare-value span{font-size:13px}
+@media(max-width:1050px) and (min-width:851px){
+ #prices .trip-body.compact .trip-price:has(.fare-value + .fare-value){flex-direction:column;gap:10px}
+}
+@media(max-width:850px){
+ #prices .compact .fare-value b{font-size:26px}
+ #prices .compact .fare-value span{font-size:13px}
+ #prices .compact .trip-price:has(.fare-value + .fare-value) b{font-size:22px}
+}
+@media(max-width:590px){
+ #prices .trip-card .trip-body.compact:has(.fare-value + .fare-value){grid-template-columns:1fr;grid-template-areas:"title" "copy" "price" "book"}
+ #prices .compact .trip-price:has(.fare-value + .fare-value){justify-content:space-around;flex-wrap:wrap}
+ #prices .trip-body.compact:has(.fare-value + .fare-value) .btn{justify-self:stretch}
+}
+#prices .trip-body.compact h3 a{font:inherit;color:inherit;text-decoration:none}
+#prices .trip-body.compact h3 a::after{content:" ↗";color:#edc884;font:normal .62em Arial;vertical-align:middle}
+#prices .trip-body.compact h3 a:hover,#prices .trip-body.compact h3 a:focus-visible,#prices .trip-body.compact .trip-format a{color:#ffda95;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
