@@ -58,3 +58,9 @@
 
 #prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumbs{grid-template-rows:repeat(2,minmax(0,1fr))}
 @media(max-width:800px){#prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumbs{grid-template-rows:auto;grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+@media(min-width:801px){#tur-offer .tur-offer-title{font-size:clamp(38px,5vw,58px);line-height:1.1}}
+@media(max-width:800px){
+ #tur-offer .tur-offer-copy,#vyborg-offer .tur-offer-copy{min-width:0;width:100%;box-sizing:border-box;padding-inline:clamp(16px,5vw,26px);container-type:inline-size}
+ #tur-offer .tur-offer-title,#vyborg-offer .tur-offer-title{font-size:min(7.7vw,42px);font-size:min(10cqi,42px);line-height:1.12;letter-spacing:-.02em;white-space:normal;overflow-wrap:break-word}
+}
