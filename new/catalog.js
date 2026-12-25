@@ -2,11 +2,17 @@
 const q=id=>document.getElementById(id),all=JSON.parse(q('fleet').textContent),money=v=>v?v.toLocaleString('ru-RU')+' ₽':'По запросу'
 let selected=all.find(a=>a.slug===new URLSearchParams(location.search).get('boat'))||all[0],hours=2,i=0
 let type="",guests=0
+function reveal(el){
+ if(!el)return
+ const line=el.parentElement,b=el.getBoundingClientRect(),bounds=line.getBoundingClientRect()
+ if(b.left<bounds.left||b.right>bounds.right)line.scrollLeft+=b.left-bounds.left-(line.clientWidth-b.width)/2
+}
 function show(n){
  let scenes=selected.scenes;i=(n+scenes.length)%scenes.length
  q('big').src=scenes[i][0];q('big').alt=scenes[i][1]
  q('viewer').querySelector('img').src=scenes[i][0]
  Array.from(q('strip').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ reveal(q('strip').children[i])
 }
 function calc(){
  const {title:name,rate}=selected,duration=hours.toLocaleString('ru-RU')+' ч'
@@ -35,6 +41,7 @@ function render(){
  q('fullcard').href='/'+selected.slug+'/'
  q('strip').innerHTML=selected.scenes.map(([src,alt])=>'<button><img src="'+src+'" alt="'+alt+'"></button>').join('')
  Array.from(q('strip').children).forEach((b,j)=>b.onclick=()=>show(j))
+ reveal(q('choice').querySelector('[aria-pressed=true]'))
  show(0);calc()
 }
 q('minus').onclick=()=>{hours=Math.max(2,hours-.5);calc()};q('plus').onclick=()=>{hours+=.5;calc()}

@@ -33,3 +33,23 @@
  #prices .trip-card .trip-carousel .trip-control{top:auto;bottom:3px;transform:none;height:39px;width:39px}
  #prices .trip-card .trip-carousel .trip-counter{top:auto;bottom:9px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
 }
+#estimate .picker{align-self:start;width:100%}
+#estimate .boat-stage{flex:none;height:clamp(325px,31vw,460px);min-height:0}
+#estimate #boatStrip button{height:98px;box-sizing:border-box;line-height:15px;display:flex;flex-direction:column;align-items:center}
+#inside #choice,#inside #strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;align-items:center;scrollbar-width:thin;scrollbar-color:#ae9164 #0c222a;padding:0 0 6px;box-sizing:border-box;max-width:100%;min-width:0}
+#inside #choice{height:72px}
+#inside #choice button{flex:0 0 auto;white-space:nowrap}
+#inside #choice img{object-fit:contain;background:#071923}
+#inside #strip{height:90px}
+#inside #strip button{flex:0 0 clamp(58px,5vw,78px);height:65px;width:auto;box-sizing:border-box}
+#inside #strip img{height:100%;width:100%;aspect-ratio:auto}
+#inside #calc>div:first-child{min-width:0;align-self:start}
+#inside #viewer img{object-fit:contain;width:90vw;height:84dvh}
+#inside .unit #big,#inside #choice,#inside #strip,#inside #calc,#estimate .picker{overflow-anchor:none}
+#inside #calc .stage,#estimate .boat-stage,#yacht .gallery .stage{box-sizing:border-box}
+@media(max-width:800px){
+ #estimate .boat-stage{height:clamp(225px,64vw,390px);aspect-ratio:auto}
+ #estimate #boatStrip button{height:86px}
+ #inside #strip{height:76px}
+ #inside #strip button{height:54px}
+}
