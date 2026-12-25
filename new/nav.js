@@ -21,7 +21,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#nz-head'))toggle(fa
    const line=document.createElement('div')
    line.className='fleet-wave'
    line.setAttribute('aria-hidden','true')
-   line.innerHTML='<img src="/new/wave.svg" alt="" width="52" height="16">'
+   line.innerHTML='<img src="/new/wave.svg?v=single" alt="" width="52" height="16">'
    card.before(line)
   })
   if(catalog)observer.observe(grid,{childList:true})
