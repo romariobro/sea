@@ -1,0 +1,35 @@
+/* Keep the full photograph and any lettering inside the frame. */
+#prices .trip-card .trip-slide img,
+#prices .trip-card .trip-thumb img,
+#estimate #boatPhoto,#estimate #boatStrip img,
+#inside #calc #big,#inside #calc #strip img,
+#inside #catalog article img,#inside .mini article img,
+#inside #berths figure img,#yacht .gallery #mainPhoto,#yacht .gallery .thumbs img{
+ object-fit:contain;object-position:center;box-sizing:border-box;
+ background:#071923;transform:none;
+}
+#prices .trip-card .trip-carousel,#estimate .boat-stage,
+#inside #calc .stage,#yacht .gallery .stage,#inside #berths figure{
+ outline:1px solid #d7b77270;outline-offset:-1px;background:#071923;
+}
+#prices .trip-card .trip-thumb:not(.active),#yacht .thumbs button[aria-pressed=false],
+#inside #calc #strip button[aria-pressed=false]{border:1px solid #b2cbd13d;background:#071923}
+#inside #catalog article img,#inside .mini article img{border-bottom:1px solid #eac78942}
+@media(min-width:801px){
+ #prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumbs{
+  grid-template-rows:repeat(2,minmax(0,1fr));align-content:center;align-self:center;
+  height:auto;grid-auto-rows:auto;
+ }
+ #prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumb{aspect-ratio:1/1;height:auto;width:100%}
+ #prices .trip-card[data-gallery="kater"] .trip-thumb:first-child{grid-column:1/-1;aspect-ratio:2/1}
+}
+@media(max-width:800px){
+ #prices .trip-card[data-gallery="kater"] .trip-thumbs{grid-template-columns:repeat(3,1fr)}
+ #prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumb{height:clamp(54px,17vw,96px)}
+ #prices .trip-card[data-gallery="condor"] .trip-slide{padding:0 4px;box-sizing:border-box}
+}
+@media(max-width:800px){
+ #prices .trip-card .trip-carousel{padding-bottom:46px;box-sizing:content-box}
+ #prices .trip-card .trip-carousel .trip-control{top:auto;bottom:3px;transform:none;height:39px;width:39px}
+ #prices .trip-card .trip-carousel .trip-counter{top:auto;bottom:9px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+}
