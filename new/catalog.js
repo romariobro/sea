@@ -15,11 +15,10 @@ function show(n){
  reveal(q('strip').children[i])
 }
 function calc(){
- const {title:name,rate}=selected,duration=hours.toLocaleString('ru-RU')+' ч'
+ const {rate}=selected,duration=hours.toLocaleString('ru-RU')+' ч'
  q('hours').textContent=duration;q('minus').disabled=hours<=2
  q('eq').textContent=rate?money(rate)+' / час × '+duration:'Индивидуальный тариф'
  q('total').textContent=money(rate*hours)
- q('send').href='https://wa.me/79213968419?text='+encodeURIComponent('Здравствуйте! Интересует '+name+', '+duration+(guests?', гостей — '+guests:'')+(rate?'. Расчёт — '+money(rate*hours):'')+'. Уточните стоимость и доступность.')
 }
 function render(){
  document.querySelectorAll('.filters [data-type],.filters [data-guests]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type?b.dataset.type===type:+b.dataset.guests===guests))
