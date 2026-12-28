@@ -1,0 +1,28 @@
+#inside #berths .dock-info{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ padding:0 0 18px;border-bottom:1px solid #edc58362
+}
+#inside #berths .dock-info h3{margin:5px 0 7px}
+#inside #berths .dock-info small{color:#edc583}
+#inside #berths .dock-connect{display:flex;align-items:center;gap:9px;flex-shrink:0}
+#inside #berths .dock-connect :is(a,button){
+ display:inline-flex;align-items:center;justify-content:center;
+ width:46px;height:46px;padding:0;margin:0;box-sizing:border-box;
+ background:#081c28;border:1px solid #dbe8ee55;border-radius:50%;cursor:pointer
+}
+#inside #berths .dock-connect img{width:25px;height:25px;filter:grayscale(1) brightness(1.15)}
+#inside #berths .dock-connect button img{filter:brightness(0) invert(.9)}
+#inside #berths .dock-connect .dock-phone{
+ background:linear-gradient(120deg,#ffda91,#cf974f);color:#081c28;
+ width:auto;border-radius:10px;font:700 16px Arial;gap:8px;padding:0 22px;text-decoration:none
+}
+#inside #berths .dock-connect :is(a,button):is(:hover,:focus-visible){outline:2px solid #ffd58a;outline-offset:2px}
+@media(max-width:860px){
+ #inside #berths .dock-info{flex-direction:column;align-items:stretch;gap:14px;padding-bottom:14px}
+ #inside #berths .dock-connect{gap:6px}
+ #inside #berths .dock-connect .dock-phone{flex:1;padding:0 5px;max-width:215px;font-size:15px}
+ #inside #berths .dock-connect :is(a,button){width:44px;height:44px}
+}
+@media(max-width:360px){
+ #inside #berths .dock-phone svg{display:none}
+}

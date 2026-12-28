@@ -158,7 +158,23 @@ ports.forEach(p=>{
  const article=document.createElement('article'),photo=photos[p.id]
  const example=photo.startsWith('@')
  const src=p.slug==='catamaran'?'/media28/hero-1448.webp':p.slug==='condor'?'/media28/7.webp':p.slug==='krytyy-kater'?'/media28/17.webp':p.id===8?'/new/ladoga.webp':example?'/vyborg-landing/assets/photos/'+photo.slice(1)+'.webp':'/media2/original/public/progulki-po-vode/full-'+photo+'.webp'
- article.innerHTML='<div class="dock-info"><small>'+p.town+'</small><h3>'+p.name+'</h3><p>'+p.club+(p.club.toLowerCase()===p.street.toLowerCase()?'':' · '+p.street)+'</p></div><figure><img loading="lazy" src="'+src+'" alt="'+(example?'Фотография из галереи прогулок':p.name)+'">'+(example?'<figcaption>Иллюстрация из галереи '+(p.id===8?'Ладоги':'Выборгских шхер')+'</figcaption>':'')+'</figure><div class="smallmap" data-port="'+p.id+'"></div><div class="dock-actions"><a href="'+route(p)+'" target="_blank" rel="noopener">Построить маршрут ↗</a><a href="tel:+79213968419">Позвонить</a>'+(p.slug?'<a href="/'+p.slug+'/">Карточка судна →</a>':'<a href="/arenda-yahty/">Выбрать судно →</a>')+'</div>'
+ article.innerHTML='<div class="dock-info"><small>'+p.town+'</small><h3>'+p.name+'</h3><p>'+p.club+(p.club.toLowerCase()===p.street.toLowerCase()?'':' · '+p.street)+'</p></div><figure><img loading="lazy" src="'+src+'" alt="'+(example?'Фотография из галереи прогулок':p.name)+'">'+(example?'<figcaption>Иллюстрация из галереи '+(p.id===8?'Ладоги':'Выборгских шхер')+'</figcaption>':'')+'</figure><div class="smallmap" data-port="'+p.id+'"></div><div class="dock-actions"><a href="'+route(p)+'" target="_blank" rel="noopener">Построить маршрут ↗</a>'+(p.slug?'<a href="/'+p.slug+'/">Карточка судна →</a>':'<a href="/arenda-yahty/">Выбрать судно →</a>')+'</div>'
+ const info=article.querySelector('.dock-info')
+ const connect=document.createElement('div')
+ connect.className='dock-connect'
+ connect.setAttribute('role','group')
+ connect.setAttribute('aria-label','Связаться по поводу прогулки: '+p.name)
+ connect.innerHTML='<a class="dock-phone" href="tel:+79213968419"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2H3Q2 2 2 4a18 18 0 0 0 18 18q2 0 2-2v-4l-6-2-2 3a16 16 0 0 1-7-7l3-2-2-6Z"/></svg>Позвонить</a>'
+ for(const service of ['Telegram','MAX','WhatsApp']){
+  const el=document.querySelector('.contact-row [aria-label="'+service+'"]').cloneNode(true)
+  el.replaceChildren(el.querySelector('img'))
+  el.title=service
+  if(service==='WhatsApp')el.href+='?text='+encodeURIComponent('Здравствуйте! Интересует прогулка: '+p.name+' ('+p.club+'). Подскажите свободные даты и стоимость.')
+  connect.append(el)
+ }
+ const heading=document.createElement('div')
+ heading.append(...info.childNodes)
+ info.append(heading,connect)
  q('berths').append(article)
  lazy.observe(article.querySelector('.smallmap'))
 })
