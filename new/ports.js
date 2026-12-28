@@ -2,8 +2,8 @@
 const city='Санкт-Петербург',q=id=>document.getElementById(id)
 const ports=[
 ['Веста','Центральный яхт-клуб','Петровская коса, 6',30.24786,59.96429,'sail','vesta'],
-['Катамаран · Нева','Яхт-клуб «Нева»','наб. Мартынова, 92',30.24655,59.97718,'cat'],
-['Катамаран · Балтиец','Яхт-клуб «Балтиец»','Яхт-клуб Балтиец',30.13333,59.86157,'cat'],
+['Катамаран · Нева','Яхт-клуб «Нева»','наб. Мартынова, 92',30.24655,59.97718,'cat','catamaran'],
+['Катамаран · Балтиец','Яхт-клуб «Балтиец»','Яхт-клуб Балтиец',30.13333,59.86157,'cat','catamaran'],
 ['Прогулочный катер','Набережная реки Ждановки','наб. реки Ждановки',30.28303,59.95495,'open','krytyy-kater'],
 ['Катер Condor','Набережная реки Ждановки','наб. реки Ждановки',30.28358,59.95512,'closed','condor'],
 ['Monte Carlo','Императорский яхт-клуб','наб. Мартынова, 94',30.24432,59.97711,'motor','sealine-f43'],
@@ -157,7 +157,7 @@ const lazy=new IntersectionObserver(entries=>{
 ports.forEach(p=>{
  const article=document.createElement('article'),photo=photos[p.id]
  const example=photo.startsWith('@')
- const src=p.id===8?'/new/ladoga.webp':example?'/vyborg-landing/assets/photos/'+photo.slice(1)+'.webp':'/media2/original/public/progulki-po-vode/full-'+photo+'.webp'
+ const src=p.slug==='catamaran'?'/media28/hero-1448.webp':p.slug==='condor'?'/media28/7.webp':p.slug==='krytyy-kater'?'/media28/17.webp':p.id===8?'/new/ladoga.webp':example?'/vyborg-landing/assets/photos/'+photo.slice(1)+'.webp':'/media2/original/public/progulki-po-vode/full-'+photo+'.webp'
  article.innerHTML='<div class="dock-info"><small>'+p.town+'</small><h3>'+p.name+'</h3><p>'+p.club+(p.club.toLowerCase()===p.street.toLowerCase()?'':' · '+p.street)+'</p></div><figure><img loading="lazy" src="'+src+'" alt="'+(example?'Фотография из галереи прогулок':p.name)+'">'+(example?'<figcaption>Иллюстрация из галереи '+(p.id===8?'Ладоги':'Выборгских шхер')+'</figcaption>':'')+'</figure><div class="smallmap" data-port="'+p.id+'"></div><div class="dock-actions"><a href="'+route(p)+'" target="_blank" rel="noopener">Построить маршрут ↗</a><a href="tel:+79213968419">Позвонить</a>'+(p.slug?'<a href="/'+p.slug+'/">Карточка судна →</a>':'<a href="/arenda-yahty/">Выбрать судно →</a>')+'</div>'
  q('berths').append(article)
  lazy.observe(article.querySelector('.smallmap'))

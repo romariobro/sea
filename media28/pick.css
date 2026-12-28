@@ -1,0 +1,76 @@
+.try-pick,.pick-tools,.pick-guests,.time-picks,.fleet-dialog header{display:flex;align-items:center;gap:8px}
+.try-pick{margin:20px 0;flex-wrap:wrap}
+.try-pick a,.time-picks button,.pick-guests button{font:600 14px Arial;padding:0 13px;min-height:42px;display:grid;place-items:center;border-radius:10px;background:#0a1c26;border:1px solid #ffffff32;color:#e2ebef}
+.try-pick a[aria-current],.pick-guests button[aria-pressed=true],.time-picks button[aria-pressed=true]{background:#f2cb85;color:#0a1922}
+#estimate[data-pick] button{cursor:pointer}
+#estimate[data-pick] button[hidden]{display:none!important}
+#estimate[data-pick] :focus-visible{outline:2px solid #ffe4a7;outline-offset:-2px}
+.boat-meta{display:grid;justify-items:center;gap:6px;flex:none}
+.boat-link,.pick-all{color:#f3d396;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.pick-tools,.fleet-dialog header{justify-content:space-between}
+.pick-tools{padding:0 4px;height:40px;font-size:14px;color:#cddee5}
+.pick-all{height:40px}
+.fleet-panel{min-width:0}
+#estimate[data-pick] .estimate-head{padding-block:15px}
+#estimate[data-pick] .picker{grid-template-columns:minmax(0,1fr) minmax(325px,32%)}
+#estimate[data-pick] .boat-stage{height:100%;min-height:460px}
+#estimate[data-pick] #boatStrip{display:grid;grid-template-columns:1fr;grid-template-rows:none;gap:6px;overflow:auto;padding:0}
+#estimate[data-pick] #boatStrip button,#estimate .fleet-row{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:5px;text-align:left;border:1px solid #ffffff20;border-radius:10px;background:#132c38;color:#f5f5f0;height:56px;width:100%;box-sizing:border-box;font:14px Arial}
+#estimate[data-pick] #boatStrip button:is(:hover,[aria-pressed=true]),#estimate .fleet-row[aria-pressed=true]{border-color:#efc57c;background:#25414a;box-shadow:inset 3px 0 #efc57c}
+#estimate[data-pick] #boatStrip img,#estimate .fleet-row img{position:static;display:block;flex:none;width:65px;height:44px;object-fit:cover;border:0;border-radius:6px;margin:0}
+.item-copy{display:grid;gap:3px}
+.item-copy small{color:#c0cfd5;font:12px Arial}
+.item-price{margin-left:auto;color:#ffdb99;white-space:nowrap;padding-right:4px;font:600 14px Arial}
+#estimate[data-pick] .duration{gap:10px}
+#estimate[data-pick] .estimate-total{grid-template-columns:1fr auto}
+#estimate[data-pick] .duration>span{font-size:14px}
+#estimate[data-pick] .home-journey-phone{min-width:220px}
+.pick-guests,#estimate[data-pick=compare] .estimate-box>.duration{padding:14px 18px;flex-wrap:wrap;background:#102631;border-bottom:1px solid #fff2}
+.pick-guests span{margin-right:10px}
+.pick-guests button{min-width:46px}
+#estimate[data-pick=compare] .picker{grid-template-columns:minmax(332px,34%) 1fr}
+#estimate[data-pick=compare] .estimate-total{display:flex;align-items:center;justify-content:space-between;flex-direction:row}
+#estimate[data-pick=compare] .estimate-bill{text-align:left}
+#estimate[data-pick=compare] .home-journey-actions{border:0;padding:0}
+#estimate .fleet-dialog{margin:auto;color:#fff;background:#0d232f;border:1px solid #cead70;border-radius:18px;padding:16px;width:min(520px,94vw);max-height:85dvh;overflow:auto;box-sizing:border-box}
+.fleet-dialog::backdrop{background:#020a10ce}
+.fleet-dialog header{font:24px Georgia}
+.fleet-dialog header button{font:28px Arial;width:42px;height:42px;color:#fff}
+.fleet-dialog p{color:#f3d396;margin:0 0 16px}
+#estimate .fleet-row{height:auto;min-height:64px;margin-top:6px}
+@media(max-width:900px){
+ #estimate[data-pick] .picker{display:flex}
+ #estimate[data-pick] .boat-stage{min-height:0;height:clamp(192px,55vw,380px)}
+ #estimate[data-pick] .fleet-panel{width:100%;padding:0 10px 10px;box-sizing:border-box}
+ #estimate[data-pick] #boatStrip{display:flex;scroll-snap-type:x proximity;scrollbar-width:none;padding:1px 0}
+ #estimate[data-pick] #boatStrip button{flex:0 0 113px;display:flex;flex-direction:column;height:auto;padding:4px 4px 7px;gap:5px;scroll-snap-align:center;font-size:13px}
+ #estimate[data-pick] #boatStrip img{width:100%;height:53px}
+ #estimate[data-pick] #boatStrip small{display:none}
+ #estimate[data-pick] #boatStrip .item-price{font-size:12px;padding:0;margin:auto}
+ #estimate[data-pick] .estimate-total{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+ #estimate[data-pick] .duration{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;flex-wrap:nowrap;box-sizing:border-box}
+ #estimate[data-pick] .duration>span{display:none}
+ .time-picks{gap:4px}
+ .time-picks button{padding:0 8px;font-size:13px;white-space:nowrap}
+ #estimate[data-pick] .estimate-bill{display:flex;align-items:center;justify-content:space-between}
+ #estimate[data-pick] .estimate-bill #equation{margin:0}
+ #estimate[data-pick] .home-journey-phone{min-width:0}
+ #estimate[data-pick] .home-journey-actions{padding-top:10px}
+ .pick-guests{gap:5px;padding:10px}
+ .pick-guests span{width:100%;font-size:14px}
+ .pick-guests button{min-width:0;flex:auto;padding:0 4px;font-size:13px}
+ #estimate[data-pick=compare] .estimate-total{flex-direction:column;align-items:stretch}
+ #estimate[data-pick=compare] .estimate-box>.duration{padding:10px}
+ #estimate .fleet-dialog{padding:10px}
+ #estimate .fleet-row{gap:6px;font-size:13px}
+ #estimate .fleet-row img{width:48px}
+ .fleet-row .item-price{font-size:12px}
+}
+@media(max-width:365px){
+ #estimate[data-pick] .stepper button{width:32px}
+ .time-picks button{padding:0 6px}
+ .try-pick a{padding:0 8px}
+}
+#estimate {scroll-margin-top:80px}
+.exact-guests{border:1px solid #eac98580;background:#0a1c26;color:#ffdb99;border-radius:10px;font:600 14px Arial;min-height:42px;padding:0 8px}
+@media(max-width:900px){.exact-guests{padding:0 4px;max-width:68px}}

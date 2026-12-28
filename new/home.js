@@ -1,7 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const cards = [...document.querySelectorAll('.trip-card')];
-const boats = [{"name": "Парусная яхта Vesta", "label": "Vesta", "card": 0, "photo": 0, "rate": 7500, "guests": 8, "crew": "Капитан включён"}, {"name": "Катер Condor", "label": "Катер", "card": 1, "photo": 0, "rate": 8000, "guests": 6, "crew": "Капитан включён"}, {"name": "Прогулочный катер", "label": "Прогулочный катер", "card": 2, "photo": 0, "rate": 10000, "guests": 8, "crew": "Капитан включён"}, {"name": "Катер RoyalCrown", "label": "RoyalCrown", "card": 3, "photo": 0, "rate": 10000, "guests": 8, "crew": "Капитан включён"}, {"name": "Моторная яхта Monte Carlo", "label": "Моторная яхта", "card": 4, "photo": 0, "rate": 25000, "guests": 11, "crew": "Капитан и матрос-стюард включены"}, {"name": "Моторная яхта Dominator", "label": "Dominator", "card": 5, "photo": 0, "rate": null, "guests": 15, "crew": "В команде — капитан, матрос и стюард"}];
+const boats = [{"name": "Парусная яхта Vesta", "label": "Парусная яхта", "card": 0, "photo": 0, "rate": 7500, "guests": 8, "crew": "Капитан включён"}, {"name": "Катамаран", "label": "Катамаран", "card": 1, "photo": 0, "rate": 10000, "guests": 11, "crew": "Капитан включён"}, {"name": "Катер Condor", "label": "Катер", "card": 2, "photo": 0, "rate": 8000, "guests": 6, "crew": "Капитан включён"}, {"name": "Прогулочный катер", "label": "Прогулочный катер", "card": 3, "photo": 0, "rate": 9000, "guests": 8, "crew": "Капитан включён"}, {"name": "Катер RoyalCrown", "label": "Катер", "card": 4, "photo": 0, "rate": 10000, "guests": 8, "crew": "Капитан включён"}, {"name": "Моторная яхта Monte Carlo", "label": "Моторная яхта", "card": 5, "photo": 0, "rate": 25000, "guests": 11, "crew": "Капитан и матрос-стюард включены"}, {"name": "Моторная яхта Dominator", "label": "Премиальная моторная яхта", "card": 6, "photo": 0, "rate": 50000, "guests": 15, "crew": "В команде — капитан, матрос и стюард"}];
 let selected = 0;
 let hours = 2;
 const strip = byId('boatStrip');
@@ -11,7 +11,7 @@ const buttons = boats.map(({card,photo,name,label},i) => {
   button.setAttribute('aria-label',name);
   const img = new Image();
   img.dataset.full = cards[card].querySelectorAll('.trip-thumbs img')[photo].src;
-  img.src = card===2 ? img.dataset.full : 'media2/fast/boat-' + img.dataset.full.split('/').pop();
+  img.src = img.dataset.full;
   img.alt = '';
   button.append(img, label);
   button.onclick = () => choose(i);
@@ -19,6 +19,8 @@ const buttons = boats.map(({card,photo,name,label},i) => {
   return button;
 });
 function choose(i) {
+  const step = i < selected ? -1 : 1;
+  while (buttons[(i + boats.length) % boats.length].hidden) i += step;
   selected = (i + boats.length) % boats.length;
   const current = buttons[selected];
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
@@ -45,7 +47,8 @@ const rubles = n => n.toLocaleString('ru-RU') + ' ₽';
 function calculate() {
   const {rate,guests,name} = boats[selected];
   const duration = hours.toLocaleString('ru-RU') + ' ч';
-  byId('capacity').textContent = 'До ' + guests + ' гостей · ' + boats[selected].crew;
+  byId('capacity').textContent = 'До ' + guests + ' гостей';
+  byId('estimateCrew').textContent = boats[selected].crew;
   byId('hours').textContent = duration;
   byId('less').disabled = hours <= 2;
   byId('equation').textContent = rate ? rubles(rate) + '/ч × ' + duration : 'Стоимость за ' + duration;

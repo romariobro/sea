@@ -1,0 +1,33 @@
+.fleet-intro{padding-block:clamp(24px,4vw,58px)}
+.fleet-intro .section-title{margin:0 0 22px;font-size:clamp(31px,4.3vw,66px);line-height:1.12}
+.fleet-intro p{color:#d1dfe4;font-size:clamp(16px,1.35vw,21px);line-height:1.55;max-width:880px;margin:0}
+.fleet-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 8px}
+.fleet-wall a{display:block;overflow:hidden;background:#102a36;cursor:zoom-in;position:relative;border-radius:5px}
+.fleet-wall img{width:100%;height:auto;display:block;transition:transform .4s}
+.fleet-wall a:hover img{transform:scale(1.035)}
+.fleet-wall a:focus-visible{outline:3px solid #ffda90;outline-offset:-4px}
+.fleet-cta{text-align:center;padding:42px 12px}
+#fleet-light{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;background:#020c13f7;color:#fff;overscroll-behavior:contain;touch-action:pinch-zoom}
+#fleet-light:not([open]){display:none}
+#fleet-light[open]{display:grid;place-items:center}
+#fleet-light::backdrop{background:#020c13}
+#fleet-light img{display:block;width:100%;height:calc(100dvh - 100px);object-fit:contain}
+#fleet-light button{position:absolute;display:grid;place-items:center;width:48px;height:48px;background:#071a25c9;border:1px solid #ffffff80;border-radius:50%;font:34px/1 Arial;color:white;cursor:pointer}
+#fleet-light button:hover{color:#ffcf82;border-color:currentColor}
+.fl-close{right:16px;top:max(12px,env(safe-area-inset-top))}
+.fl-prev{left:16px;top:calc(50% - 24px)}
+.fl-next{right:16px;top:calc(50% - 24px)}
+#fleet-light div{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:16px;text-align:center;padding:0 10px}
+#fleet-light span{font-weight:400}
+#fleet-light b{white-space:nowrap;color:#ffda90}
+html:has(#fleet-light[open]){overflow:hidden}
+@media(max-width:760px){
+ .fleet-wall{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 4px;gap:4px}
+ .fleet-intro .section-title{font-size:clamp(26px,7vw,42px)}
+ .fleet-cta .btn{white-space:normal}
+ #fleet-light button{width:42px;height:42px}
+ .fl-prev,.fl-next{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+ #fleet-light div{font-size:13px;max-width:calc(100% - 120px);flex-direction:column;gap:4px}
+ #fleet-light img{height:calc(100dvh - 148px)}
+}
+@media(prefers-reduced-motion:reduce){.fleet-wall img{transition:none}}

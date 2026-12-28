@@ -31,12 +31,12 @@ function render(){
  if(!list.includes(selected))selected=list[0]
  for(const a of list){
  const b=document.createElement('button')
- b.innerHTML='<img src="'+a.scenes[0][0]+'" alt="">'+a.name;b.setAttribute('aria-pressed',a===selected);b.onclick=()=>{selected=a;render()};q('choice').append(b)
+ b.innerHTML='<img src="'+a.scenes[0][0]+'" alt="">'+a.label;b.setAttribute('aria-pressed',a===selected);b.onclick=()=>{selected=a;render()};q('choice').append(b)
  const card=document.createElement('article')
- card.innerHTML='<a href="/'+a.slug+'/"><img loading="lazy" src="'+a.scenes[0][0]+'" alt="'+a.name+'"></a><div><small>'+'До '+a.guests+' гостей · '+a.crew+'</small><h3>'+a.title+'</h3><p>'+a.intro+'</p><b>'+(a.rate?money(a.rate)+'/ч · '+money(a.rate*2)+' за 2 ч':'Цена по запросу')+'</b><a href="/'+a.slug+'/">Подробнее ↗</a><div class="book-pair"><a href="tel:+79213968419">Позвонить</a><a class="reserve" href="https://wa.me/79213968419?text='+encodeURIComponent('Здравствуйте! Хочу забронировать '+a.name+'. Подскажите свободные даты.')+'">Забронировать</a></div><button>Рассчитать стоимость</button></div>'
+ card.innerHTML='<a href="/'+a.slug+'/"><img loading="lazy" src="'+a.scenes[0][0]+'" alt="'+a.name+'"></a><div><small>'+(a.slug==='condor'?'Катер · ':'До '+a.guests+' гостей · ')+a.crew+'</small><h3>'+a.title+'</h3><p>'+a.intro+'</p><b>'+(a.rate?money(a.rate)+'/ч · '+money(a.rate*2)+' за 2 ч':'Цена по запросу')+'</b><a href="/'+a.slug+'/">Подробнее ↗</a><div class="book-pair"><a href="tel:+79213968419">Позвонить</a><a class="reserve" href="https://wa.me/79213968419?text='+encodeURIComponent('Здравствуйте! Хочу забронировать '+a.name+'. Подскажите свободные даты.')+'">Забронировать</a></div><button>Рассчитать стоимость</button></div>'
  card.querySelector('button').onclick=()=>{selected=a;render();q('calc').scrollIntoView({block:'start'})};q('catalog').append(card)
  }
- q('cat').textContent='До '+selected.guests+' гостей · '+selected.crew
+ q('cat').textContent=(selected.slug==='condor'?'Катер · ':'До '+selected.guests+' гостей · ')+selected.crew
  q('boat').textContent=selected.title;q('intro').textContent=selected.intro
  q('fullcard').href='/'+selected.slug+'/'
  q('strip').innerHTML=selected.scenes.map(([src,alt])=>'<button><img src="'+src+'" alt="'+alt+'"></button>').join('')
