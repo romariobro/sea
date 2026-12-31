@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>На Залив!</title>
+  <circle cx="32" cy="32" r="30.5" fill="#081e2c" stroke="#e9bd70" stroke-width="3"/>
+  <path d="M30.5 8 30.5 37 12 37Q23 25 30.5 8Z" fill="#fff4df"/>
+  <path d="M34 12Q47 23 50 37H34Z" fill="#ff614e"/>
+  <path d="M10 40H54L46 48H18Z" fill="#f7ce80"/>
+  <path d="M20 52Q26 49 32 52T44 52" fill="none" stroke="#9ddddd" stroke-width="3" stroke-linecap="round"/>
+</svg>

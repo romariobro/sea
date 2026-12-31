@@ -1,0 +1,179 @@
+/* Reuse the divider's quiet sea colours behind the lighter text sections. */
+main :is(#estimate,#benefits,#gallery,#scenarios,#prices,#booking,#about,#reviews,.seo) {
+  background-image:url(swell.svg),radial-gradient(ellipse at 88% 60%,#22576768,transparent 68%);
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  background-size:100% min(440px,100%),100% 100%;
+}
+main :is(#estimate,#gallery,#booking,#reviews) {
+  background-position:center top;
+  background-image:url(swell.svg),radial-gradient(ellipse at 8% 42%,#1b58635c,transparent 64%);
+}
+main #prices {background-repeat:repeat-y,no-repeat;background-size:100% 720px,100% 100%}
+#benefits .bigico {width:54px;height:54px;color:#e7c789;margin-bottom:18px}
+#benefits .bigico svg {display:block;width:100%;height:100%}
+#benefits .mini-card h3 {text-wrap:balance;overflow-wrap:normal}
+#scenarios .scenarios {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow:visible;padding:0}
+#scenarios .scenario {display:grid;grid-template-columns:2fr 1fr;min-height:158px;isolation:isolate;background:linear-gradient(110deg,#1b3945,#0f232e);border:1px solid #c6ae7a42;box-shadow:none}
+#scenarios .scenario:after {display:none}
+#scenarios .scenario img {position:absolute;inset:0;width:66.6667%;height:100%;object-fit:cover;transform:none}
+#scenarios .scenario-content {grid-column:2;position:static;padding:18px 20px;align-self:center}
+#scenarios .si {display:block;width:auto;height:auto;background:none;border:0;margin:0 0 9px;font-size:24px;line-height:1.1}
+#scenarios h3 {font:600 clamp(20px,1.6vw,25px)/1.15 "Playfair Display",serif;margin:0 0 8px;text-wrap:balance}
+#scenarios p {font:400 14px/1.45 Inter,sans-serif;color:#c3d1d4;margin:0}
+#prices .trip-products {gap:36px;grid-template-columns:minmax(0,1fr)}
+#prices .trip-card {display:grid;grid-template-columns:minmax(0,1fr) 26%;grid-template-areas:"body body" "media thumbs";min-height:0;background:#10212b;box-shadow:0 16px 34px #0003}
+#prices .trip-body {display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title price book" "copy price book";gap:8px 28px;align-items:center;padding:24px 28px}
+#prices .trip-body h3 {grid-area:title;font-size:clamp(24px,2vw,32px);line-height:1.2}
+#prices .trip-format {grid-area:copy;margin:0;font-size:14px;color:#c5d2d6;max-width:75ch}
+#prices .trip-price {grid-area:price;font-size:21px;line-height:1.35;white-space:nowrap}
+#prices .trip-price small,#prices .popular .trip-price {font-size:16px;color:var(--gold2);font-weight:700}
+#prices .trip-body .btn {grid-area:book;width:auto;margin:0;padding:14px 22px}
+#prices :is(.trip-cost-label,.trip-caption,.badge,.trip-sub),#prices .trip-slide:after {display:none}
+#prices .trip-carousel {height:clamp(340px,35vw,480px);margin:0 0 14px 14px;border-radius:10px}
+#prices .trip-slides,#prices .trip-slide {min-width:0}
+#prices .trip-thumbs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;padding:0 14px 14px 10px;background:none;min-height:0}
+#prices .trip-thumb {position:relative;height:auto;min-height:0;width:100%;opacity:.78;border:2px solid transparent}
+#prices .trip-thumb img {position:absolute;inset:0;width:100%;height:100%}
+#prices .trip-thumb:is(.active,:hover,:focus-visible) {opacity:1;border-color:var(--gold2)}
+#prices .trip-control {width:44px;height:44px}
+#about .about {display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:24px;background:#10212bef;align-items:stretch}
+#about .project-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px;aspect-ratio:auto;max-width:none;min-height:340px}
+#about .project-pair img {position:static;width:100%;height:100%;min-height:0;object-fit:cover;border:0;box-shadow:none;border-radius:12px}
+#about .about-text {padding:18px 12px 18px 0;align-self:center}
+@media(max-width:1000px){
+ #benefits .mini-card {grid-template-columns:64px 1fr}
+ #benefits .bigico {margin:0;width:48px;height:48px}
+ #scenarios .scenario-content {padding:16px}
+ #prices .trip-body {column-gap:16px;padding:18px}
+ #prices .trip-body .btn {padding:13px 16px}
+ #prices .trip-card {grid-template-columns:minmax(0,1fr) 29%}
+ #about .about {grid-template-columns:1fr;gap:18px}
+ #about .project-pair {height:clamp(235px,46vw,400px);min-height:0}
+ #about .about-text {padding:4px}
+}
+@media(max-width:800px) {
+ #scenarios .scenarios {grid-template-columns:minmax(0,1fr);gap:12px}
+ #scenarios .scenario {min-height:144px}
+ #prices .trip-body {grid-template-columns:1fr auto;grid-template-areas:"title title" "copy copy" "price book";gap:10px}
+ #prices .trip-card {grid-template-columns:minmax(0,1fr);grid-template-areas:"body" "media" "thumbs"}
+ #prices .trip-carousel {height:clamp(210px,58vw,395px);margin:0 10px}
+ #prices .trip-thumbs {grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 10px 10px;gap:5px}
+ #prices .trip-thumb {height:clamp(42px,11vw,74px)}
+ #prices .trip-price {font-size:17px}
+ #prices .trip-price small,#prices .popular .trip-price {font-size:13px}
+ #prices .trip-body .btn {font-size:14px;padding:12px}
+ #prices .trip-products {gap:22px}
+ #about .about {padding:14px}
+ #about .project-pair {gap:8px;height:60vw;max-height:355px}
+}
+@media(max-width:420px) {
+ #prices .trip-body {padding:16px 12px}
+ #prices .popular .trip-body {grid-template-columns:1fr;grid-template-areas:"title" "copy" "price" "book"}
+ #prices .trip-price small,#prices .popular .trip-price {font-size:15px}
+ #scenarios .scenario-content {padding:14px 12px}
+ #scenarios h3 {font-size:18px}
+ #scenarios p {font-size:13px}
+}
+@media(max-width:360px){
+ #prices .trip-body {grid-template-columns:1fr;grid-template-areas:"title" "copy" "price" "book"}
+}
+@media(min-width:1001px) and (max-width:1130px) {
+  #benefits .mini-card {padding-inline:10px}
+  #benefits .mini-card h3 {font-size:15px}
+}
+@media(max-width:1000px) {
+  #benefits .mini-card + .mini-card {grid-template-columns:64px 1fr}
+}
+@media(max-width:380px) {
+  #benefits .mini-card h3 {font-size:15px}
+}
+#prices .trip-slide::after {content:none}
+
+/* Section headings */
+main :is(.section-title,.dest-title) {
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(28px,3.25vw,46px);
+  line-height:1.16;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+main :is(.section-title,.dest-title)::after {
+  content:"";display:block;width:84px;height:8px;margin-top:15px;
+  background:linear-gradient(90deg,#efc983,transparent) left center/100% 1px no-repeat,
+    radial-gradient(ellipse at center,#f5d799 0 44%,transparent 50%) left center/10px 10px no-repeat;
+}
+#prices .fleet-heading {
+  display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:36px;
+  padding:24px 30px;border:1px solid #749fa945;border-radius:16px;
+  background:linear-gradient(110deg,#173642ea,#112a35b5),url(swell.svg) center/cover;
+}
+#prices .fleet-heading h2 {font-size:clamp(29px,3vw,41px);margin:0}
+#prices .fleet-heading .kicker {margin:0 0 9px;font-weight:700}
+#prices .fleet-heading .section-sub {margin:0;padding-left:28px;border-left:1px solid #dfbc775e;font-size:16px;line-height:1.6;color:#d2dee0}
+#prices .trip-body {
+  background:linear-gradient(110deg,#203e4c,#142e3b);border-bottom:1px solid #dfbc7759;
+  margin-bottom:14px;position:relative;
+}
+#prices .trip-body h3 {border-left:3px solid var(--gold2);padding-left:13px;color:#fff7e9}
+#prices .trip-format {padding-left:16px}
+#prices .trip-price {padding:9px 0 9px 24px;border-left:1px solid #ead3a444}
+#prices .trip-carousel::after,#prices .trip-slide::after,#top::after,
+#destinations .dest-card::after,main .tur-offer-card::after {display:none;content:none}
+#prices .trip-thumb {opacity:1}
+#destinations .dest-card {display:flex;justify-content:flex-start;background:#102531;padding:0;min-height:0}
+#destinations .dest-card>img {position:static;z-index:auto;width:100%;height:clamp(195px,20vw,285px);flex:none}
+#destinations .dest-card:hover>img {transform:none}
+#destinations .dest-badge {position:absolute;inset:16px auto auto 16px;background:#082131d9}
+#destinations .dest-card>div {display:flex;flex-direction:column;flex:1;padding:22px}
+#destinations .dest-card p {min-height:0;margin-bottom:22px}
+#destinations .dest-card>div>:last-child {margin-top:auto}
+#destinations .dest-card:hover {border-color:#edc17e}
+#vyborg-offer .tur-offer-card {background-image:linear-gradient(90deg,#031320e6,transparent),url(original/vyborg-landing/assets/photos/1081.webp)}
+#video:not(.watching) .container {text-shadow:0 2px 7px #001522,0 1px 2px #001522}
+#video .kicker {color:white}
+#video .section-title {font-size:clamp(40px,6vw,84px)}
+#video .film-actions button {background:#081c29d9}
+#scenarios .scenario-content {padding:14px;min-width:0}
+#scenarios .scenario {min-height:176px}
+#scenarios .si {font-size:21px;margin:0 0 6px}
+#scenarios h3 {font-size:clamp(17px,1.5vw,20px);margin:0 0 5px;line-height:1.15}
+#scenarios p {font-size:13px;line-height:1.35}
+@media(max-width:1100px) and (min-width:801px), (max-width:510px) {
+  #scenarios .scenario {display:flex;flex-direction:column;min-height:0}
+  #scenarios .scenario img {position:static;width:100%;height:clamp(176px,47vw,210px);flex:1 0 auto}
+  #scenarios .scenario-content {align-self:stretch;display:grid;grid-template-columns:auto 1fr;gap:3px 9px;padding:13px 15px;align-content:center;min-height:88px}
+  #scenarios .si {grid-row:span 2;margin:0}
+  #scenarios h3 {margin:0;font-size:18px}
+}
+@media(max-width:800px){
+  #prices .fleet-heading {display:block;padding:20px}
+  #prices .fleet-heading .section-sub {padding:0;margin-top:10px;border:0;font-size:14px}
+  #prices .trip-body {margin-bottom:10px}
+  #prices .trip-format,#prices .trip-price {padding:0;border:0}
+  #prices .trip-body h3 {padding-left:10px}
+  main :is(.section-title,.dest-title)::after {margin-top:10px}
+  #scenarios .scenario-content {padding-inline:12px}
+  #tur-offer .tur-offer-card,#vyborg-offer .tur-offer-card {display:flex;flex-direction:column;min-height:0;background-color:#112833;background-size:100% 220px;background-position:top center;background-repeat:no-repeat;padding-top:220px}
+  #tur-offer .tur-offer-card {background-image:url(original/tur-assets/main-1.webp)}
+  #vyborg-offer .tur-offer-card {background-image:url(original/vyborg-landing/assets/photos/1081.webp)}
+  main .tur-offer-copy {max-width:none;align-self:stretch;padding:26px}
+}
+.player {min-width:0}
+.player video {display:block;cursor:pointer}
+.video-bar {display:flex;align-items:center;gap:4px;background:#0e2532;border-radius:0 0 12px 12px}
+.video-bar [hidden],.video-bar[hidden] {display:none}
+.video-bar button {width:42px;height:42px;color:#ffda99;font:20px/1 Arial,sans-serif}
+.video-bar input {min-width:24px;flex:1;width:0;accent-color:#edc686;cursor:pointer}
+.video-bar .silent {text-decoration:line-through;color:#c7c8ca}
+.player:fullscreen {display:flex;flex-direction:column;background:#02080d}
+.player:fullscreen video {flex:1;min-height:0;object-fit:contain}
+#video.watching {padding:0}
+#video.watching video {height:calc(100% - 42px);cursor:pointer}
+#video.watching .video-bar {position:absolute;inset:auto 0 0;z-index:2}
+@media(max-width:760px){
+  #video.watching:not(:fullscreen) {height:calc(56.25vw + 42px);aspect-ratio:auto}
+  .portrait .video-bar {display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .portrait .video-bar input {grid-area:1/1/2/4;width:90%;margin:6px auto}
+  .portrait .video-bar button {width:100%}
+}

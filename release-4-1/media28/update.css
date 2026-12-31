@@ -1,0 +1,77 @@
+#inside .filters fieldset:first-child{grid-template-columns:repeat(4,minmax(0,1fr))}
+#estimate #boatStrip button{flex:1 0 108px;height:114px;white-space:normal;line-height:15px}
+#estimate #boatStrip img{height:59px;flex:none}
+#prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumb:first-child{grid-column:auto;aspect-ratio:auto}
+#prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"]) .trip-thumb{aspect-ratio:auto;height:auto;min-height:0}
+#prices .trip-card[data-gallery="condor"] .trip-thumbs{grid-template-rows:repeat(3,minmax(0,1fr));align-self:stretch}
+#prices .trip-card[data-gallery="kater"] .trip-thumbs{grid-template-rows:repeat(3,minmax(0,1fr));align-self:stretch}
+#ladoga-film .lake-box{display:grid;grid-template-columns:1fr minmax(230px,32%);align-items:center;gap:6%;padding:clamp(20px,5vw,72px);box-sizing:border-box;border:1px solid #edc47d55;border-radius:24px;background:linear-gradient(115deg,#193945,#091c26);color:#e2e8ec}
+#ladoga-film .btn{margin-top:20px}
+#ladoga-film video,figure.lake-film video{width:100%;max-width:340px;display:block;margin:auto;border-radius:16px;aspect-ratio:9/16;object-fit:contain;background:#06131a}
+@media(max-width:800px){
+ #inside .filters fieldset:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"],[data-gallery="sailing"],[data-gallery="catamaran"]) .trip-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto}
+ #prices .trip-card[data-gallery="condor"] .trip-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #prices .trip-card:is([data-gallery="condor"],[data-gallery="kater"],[data-gallery="sailing"],[data-gallery="catamaran"]) .trip-thumb{height:clamp(52px,15vw,84px)}
+ #ladoga-film .lake-box{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:760px){
+ #top.hero .winter-tag{width:clamp(115px,34vw,154px);top:20px;right:4%}
+}
+@media(min-width:801px){
+ #prices .trip-card:is([data-gallery="sealine"],[data-gallery="dominator"]) .trip-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#estimate .estimate-box {display:block;background:#0c202b;border-color:#e3c38254}
+#estimate .estimate-head,#estimate .estimate-total{background:linear-gradient(115deg,#203f49,#102731);padding:20px clamp(16px,3vw,36px)}
+#estimate .estimate-head{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #efca814a}
+#estimate #boatName{margin:0 0 5px;text-align:left}
+#estimate #estimateCrew{font:14px/1.35 Arial,sans-serif;color:#c5d7de}
+#estimate #capacity{flex:none;color:#ffda91;border:1px solid #edc67c73;background:#0b2029;border-radius:24px;padding:10px 17px;font:600 16px/1.2 Arial,sans-serif}
+#estimate .estimate-total{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px 12px}
+#estimate .duration{padding:0;margin:0;border:0;justify-content:flex-start;gap:20px}
+#estimate .estimate-bill{text-align:right}
+#estimate .estimate-bill #equation,#estimate .estimate-bill #sum{margin:0}
+#estimate .home-journey-actions{grid-column:1/-1;border-top:1px solid #fff2;padding-top:18px}
+#estimate .home-journey-phone{min-width:200px}
+@media(min-width:901px){
+ #estimate .picker{display:grid;grid-template-columns:minmax(0,1fr) 29%;padding:14px;gap:14px;box-sizing:border-box}
+ #estimate .boat-stage{height:clamp(440px,39vw,540px);border-radius:14px;overflow:hidden}
+ #estimate #boatStrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:8px;padding:0;min-height:0}
+ #estimate #boatStrip button{height:auto;display:grid;grid-template-rows:1fr auto;align-items:center;gap:4px;padding:4px;background:#071923;border:1px solid #ffffff24;border-radius:10px}
+ #estimate #boatStrip img{height:100%;min-height:0;width:100%;margin:0;position:absolute;inset:0;border:0}
+ #estimate #boatStrip button{position:relative;display:flex;justify-content:flex-end;padding-bottom:6px}
+ #estimate #boatStrip img{height:calc(100% - 28px);border-radius:9px 9px 0 0}
+ #estimate #boatStrip button:last-child{grid-column:1/-1}
+ #estimate #boatStrip button[aria-pressed=true]{border-color:#f7ce87;background:#243d47}
+}
+@media(max-width:900px){
+ #estimate .boat-stage{height:clamp(212px,60vw,440px);aspect-ratio:auto}
+ #estimate #boatStrip button{height:103px}
+ #estimate .duration{flex-direction:column;gap:5px;align-items:flex-start}
+ #estimate .estimate-head,#estimate .estimate-total{padding:14px}
+ #estimate .estimate-head{gap:8px}
+ #estimate #boatName{font-size:clamp(22px,5vw,29px)}
+ #estimate #estimateCrew{font-size:12px}
+ #estimate #capacity{padding:7px 9px;font-size:13px}
+ #estimate .estimate-bill #equation{font-size:12px;margin-bottom:5px}
+ #estimate .estimate-bill #sum{font-size:clamp(23px,6.4vw,32px)}
+ #estimate .home-journey-phone{min-width:0}
+ #estimate .stepper{gap:0}
+ #estimate .stepper button{width:39px}
+ #estimate .estimate-total{gap:13px 4px}
+ #estimate .home-journey-actions{padding-top:13px}
+}
+@media(max-width:800px){
+ #prices .trip-card[data-gallery="kater"] .trip-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #videos .film-controls{flex-wrap:wrap}
+}
+header#top.hero{
+ min-height:max(56vw,560px);background:linear-gradient(90deg,#031521e8,#061a2b96 34%,transparent 59%),url(hero-1448.webp) 57% 42%/cover no-repeat;
+}
+header#top.hero .hero-content{max-width:min(46vw,650px);padding:56px 0}
+header#top.hero .winter-tag{top:5%;right:2%;width:min(18vw,245px)}
+@media(max-width:760px){
+ header#top.hero{min-height:0;background:linear-gradient(180deg,transparent 73%,#071722 99%) top/100% 86vw no-repeat,url(hero-960.webp) 72% top/auto 86vw no-repeat #071722}
+ header#top.hero .hero-content{max-width:none;padding:78vw 0 32px}
+ header#top.hero .winter-tag{top:16px;left:3%;right:auto;width:min(31vw,142px)}
+}

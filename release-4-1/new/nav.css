@@ -1,0 +1,67 @@
+#nz-head,#nz-head *,#nz-path,#nz-path *{all:revert;box-sizing:border-box}
+#nz-head{display:block;position:sticky;top:0;z-index:1500;background:#081a22f7;border-bottom:1px solid #e1ba7738;color:#fff;font:14px Arial,sans-serif}
+#nz-head .nz-line,#nz-head .nz-logo,#nz-head .nz-msg,#nz-head #nz-menu{display:flex;align-items:center;gap:clamp(10px,1.25vw,26px)}
+#nz-head .nz-line{max-width:1480px;margin:auto;padding:13px 3vw;justify-content:space-between}
+#nz-head a,#nz-head button,#nz-path a{color:inherit;text-decoration:none;cursor:pointer}
+#nz-head .nz-logo{font:bold 20px Georgia;gap:9px;white-space:nowrap;color:#f5d494}
+#nz-head img{width:36px;height:36px}
+#nz-head .nz-tel{display:grid;gap:4px;text-align:right;font-weight:bold;white-space:nowrap}
+#nz-head small{font:12px Arial;color:#b8cbd3}
+#nz-head .nz-msg{gap:6px}
+#nz-head .nz-msg>* ,#nz-toggle{background:transparent;border:1px solid #dfbb7d85;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;color:#efcb91;font:bold 13px Arial}
+#nz-head #nz-toggle{display:none}
+#nz-head a:hover,#nz-head [aria-current],#nz-path a{color:#f6c974}
+#nz-path{display:block;background:#0b202a;color:#b7ccd2;font:14px/1.6 Arial;padding:15px max(5vw,(100vw - 1200px)/2);text-align:left}
+#nz-path a{padding-right:6px}
+#nz-max{background:#0c2935;color:white;border:1px solid #f3cb84;border-radius:16px;padding:30px;font:17px Arial;max-width:92vw}
+#nz-max button{float:right;background:none;color:#fff;font-size:24px;border:0;cursor:pointer}
+#nz-max::backdrop{background:#001018bc}
+@media(max-width:1190px){
+#nz-head #nz-toggle{display:block;border:1px solid #e9c88b66;border-radius:9px;padding:9px;color:#f2d399;background:transparent;font:14px Arial;cursor:pointer}
+#nz-head #nz-menu{display:none;position:absolute;left:0;right:0;top:100%;background:#081a22;padding:15px 5vw;box-shadow:0 20px 30px #0005}
+#nz-head #nz-menu.shown{display:grid;gap:0}
+#nz-head #nz-menu a{padding:14px 0;border-top:1px solid #ffffff1f}
+#nz-head .nz-tel{margin-left:auto}}
+@media(max-width:650px){#nz-head .nz-msg,#nz-head small{display:none}#nz-head .nz-logo{font-size:15px;gap:5px}#nz-head img{width:25px;height:25px}#nz-head .nz-tel{font-size:12px}#nz-head .nz-line{gap:4px}#nz-head #nz-toggle{font-size:12px;padding:7px}}
+@media(max-width:360px){#nz-head .nz-logo img{display:none}}
+#nz-head .nz-msg>*{background:none;border:0;padding:0}
+#nz-head .nz-msg img{width:29px;height:29px}
+#site-end .nz-social{display:grid;gap:0;margin-top:10px}
+#site-end .nz-social a,#site-end .nz-social button,#inside .contact-row>a,#inside .contact-row>button{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font:16px Arial;color:inherit;border:none;background:none;padding:6px 0;text-decoration:none}
+#site-end .nz-social :is(a,button):hover{color:#edc886}
+#site-end .nz-social img,#inside .contact-row img{width:25px;height:25px}
+#nz-max #nz-copy{float:none;background:#f1cc8b;color:#102a36;font:15px Arial;padding:12px;border-radius:10px}
+#nz-head .nz-msg img,#site-end .nz-social img,#inside .contact-row img{filter:grayscale(1) brightness(1.25);opacity:.78}
+#nz-head .nz-msg button[data-max],#site-end .nz-social button[data-max],#inside .unit .contact-row button[data-max]{border:0;background:transparent;box-shadow:none}
+#inside .unit .contact-row button[data-max]{padding:6px 0;color:inherit;font:16px Arial}
+#nz-head .nz-msg :focus-visible,#site-end .nz-social :focus-visible,#inside .contact-row :focus-visible{outline:2px solid #edc886;outline-offset:3px}
+@media(min-width:1191px){
+#nz-head #nz-menu{white-space:nowrap;gap:clamp(10px,1.1vw,19px)}
+#nz-head .nz-line{gap:12px;padding-inline:2vw}
+}
+@media(min-width:1191px) and (max-width:1310px){
+#nz-head #nz-menu{font-size:13px;gap:10px}
+#nz-head .nz-logo{font-size:17px}
+#nz-head .nz-msg{gap:1px}
+}
+@media(max-width:1190px){#nz-head #nz-menu.shown{max-height:calc(100dvh - 64px);overflow-y:auto}}
+#video,#scenarios,#prices{scroll-margin-top:76px}
+@media(max-width:430px){#nz-head .nz-line{padding-inline:8px}#nz-head .nz-logo{font-size:14px}#nz-head .nz-tel{font-size:11px}#nz-head #nz-toggle{white-space:nowrap;padding:7px 5px}#nz-head #nz-menu.shown{grid-template-columns:minmax(0,1fr);box-sizing:border-box}}
+@media(max-width:350px){#nz-head .nz-tel a{font-size:10px}#nz-head .nz-logo{font-size:13px}}
+@media(max-width:1190px){#nz-head #nz-toggle{width:auto;min-width:66px;flex-shrink:0;white-space:nowrap}}
+#nz-head .nz-msg img,#site-end .nz-social img,#inside .contact-row img{filter:grayscale(1) brightness(1.12) contrast(1.1);opacity:1}
+@media(min-width:1191px) and (max-width:1470px){
+#nz-head #nz-menu{font-size:13px;gap:10px}
+#nz-head .nz-logo{font-size:17px}
+#nz-head .nz-msg{gap:1px}
+#nz-head .nz-line{gap:8px;padding-inline:1.3vw}
+}
+@media(min-width:1191px) and (max-width:1290px){
+#nz-head .nz-tel{display:none}
+}
+#prices .trip-products:has(>.fleet-wave),#inside #catalog:has(>.fleet-wave){row-gap:0}
+#prices .trip-products>.fleet-wave,#inside #catalog>.fleet-wave{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:17px;height:clamp(52px,5.4vw,78px);color:#dcb678bf;pointer-events:none}
+.fleet-wave::before,.fleet-wave::after{content:"";height:1px;width:min(28%,250px);background:linear-gradient(90deg,transparent,#debc796b)}
+.fleet-wave::after{transform:scaleX(-1)}
+.fleet-wave svg{display:block;flex:none}
+.fleet-wave img{display:block;width:52px;height:16px;flex:none;opacity:.8}

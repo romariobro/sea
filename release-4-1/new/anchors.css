@@ -1,0 +1,11 @@
+#nz-head #nz-toggle{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-width:44px;width:auto;height:44px;padding:0 14px;color:#f3cf92;border:1px solid #d9b57a77;border-radius:10px;background:transparent;cursor:pointer;font:15px Arial}
+#nz-head #nz-toggle i{width:17px;height:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+#nz-head #nz-toggle[aria-expanded=true] i{box-shadow:none;transform:rotate(45deg)}
+#nz-head #nz-toggle[aria-expanded=true] i:after{content:'';display:block;background:currentColor;width:100%;height:100%;transform:rotate(90deg)}
+#nz-head #nz-menu[hidden]{display:none}
+#nz-head #nz-menu:not([hidden]){position:absolute;top:100%;left:auto;right:max(2vw,calc((100% - 1420px)/2));display:grid;gap:0;width:min(330px,94vw);max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;padding:6px 18px;background:#0a202b;border:1px solid #d9b57a55;border-radius:0 0 16px 16px;box-shadow:0 16px 32px #0006}
+#nz-head #nz-menu a{display:block;padding:14px 4px;border-top:1px solid #ffffff1c;font:16px Arial}
+#nz-head #nz-menu a:first-child{border-top:0}
+#nz-head #nz-menu a:is(:hover,:focus-visible),#site-end .nz-bottom a:hover{color:#ffda95}
+main section[id],#top{scroll-margin-top:80px}
+@media(max-width:650px){#nz-head #nz-toggle{padding:0 11px}#nz-head #nz-toggle span{display:none}#nz-head #nz-menu:not([hidden]){right:3vw}}
