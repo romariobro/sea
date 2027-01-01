@@ -7,7 +7,7 @@ const large = one('#full');
 const buttons = scenes.map(([number,alt],index)=>{
  const button=document.createElement('button');
  const thumb=new Image();
- thumb.src=number;
+ thumb.src=nzThumb(number);
  thumb.alt='';
  button.setAttribute('aria-label',alt);
  button.append(thumb);
@@ -19,7 +19,7 @@ let active=0;
 function select(index){
  active=(index+scenes.length)%scenes.length;
  const button=buttons[active];
- main.src=button.firstChild.src;
+ main.src=scenes[active][0];
  main.alt=scenes[active][1];
  if(dialog.open){large.src=main.src;large.alt=main.alt;}
  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===active));
